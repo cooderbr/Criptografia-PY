@@ -1,0 +1,109 @@
+def cifra_de_cesar(texto, shift): 
+
+    """ 
+
+    Função unificada para criptografar e descriptografar. 
+
+    """ 
+
+    resultado = "" 
+
+    for char in texto: 
+
+        if char.isalpha(): 
+
+            # Define a base ASCII dependendo se é maiúscula ou minúscula 
+
+            ascii_offset = ord('a') if char.islower() else ord('A') 
+
+             
+
+            # Aplica a rotação 
+
+            novo_char = chr((ord(char) - ascii_offset + shift) % 26 + ascii_offset) 
+
+            resultado += novo_char 
+
+        else: 
+
+            # Mantém espaços e pontuações intactos 
+
+            resultado += char 
+
+             
+
+    return resultado 
+
+ 
+
+# --- Execução do Programa --- 
+
+ 
+
+texto_original = input("Digite o texto que você deseja criptografar: ") 
+
+ 
+
+# Pede a chave ao usuário e garante que seja um número válido 
+
+while True: 
+
+    try: 
+
+        chave = int(input("Digite um número inteiro para ser a chave secreta: ")) 
+
+        break # Se for um número válido, sai deste loop e continua o programa 
+
+    except ValueError: 
+
+        print("Erro! Por favor, digite apenas números (ex: 3, 7, 12).") 
+
+ 
+
+# Criptografando usando a chave escolhida 
+
+texto_criptografado = cifra_de_cesar(texto_original, chave) 
+
+ 
+
+print("\n--- Resultado da Criptografia ---") 
+
+print(f"Texto original: {texto_original}") 
+
+print(f"Texto criptografado: {texto_criptografado}") 
+
+print("---------------------------------\n") 
+
+  
+
+while True: 
+
+    escolha = input(f"Escolha uma opção:\n1 - Descriptografar (usando a chave {chave})\n2 - Sair\n> ") 
+
+     
+
+    if escolha == "1": 
+
+        print("\nProcessando descriptografia...") 
+
+         
+
+        # Descriptografando usando a chave negativa 
+
+        texto_descriptografado = cifra_de_cesar(texto_criptografado, -chave) 
+
+         
+
+        print(f"Resultado final: {texto_descriptografado}") 
+
+        print("\n---------------------------------\n") 
+
+    elif escolha == "2": 
+
+        print("Saindo do programa. Até logo!") 
+
+        break 
+
+    else: 
+
+        print("Opção inválida. Por favor, escolha 1 ou 2.\n") 
